@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>De la Misère de l'Enseignement François</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a0f00;
+      --parchment: #f5e9c9;
+      --parchment-dark: #e8d5a3;
+      --red: #8b1a1a;
+      --gold: #b8860b;
+      --shadow: rgba(26,15,0,0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #2b1a00;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(0,0,0,0.07) 34px, rgba(0,0,0,0.07) 35px),
+        repeating-linear-gradient(90deg, transparent, transparent 34px, rgba(0,0,0,0.04) 34px, rgba(0,0,0,0.04) 35px);
+      font-family: 'IM Fell English', serif;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--ink);
+      border-bottom: 3px solid var(--gold);
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav button {
+      font-family: 'IM Fell English', serif;
+      font-size: 0.85rem;
+      color: var(--parchment);
+      background: none;
+      border: none;
+      border-right: 1px solid rgba(184,134,11,0.3);
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--red);
+      color: var(--gold);
+    }
+
+    /* PAGE WRAPPER */
+    .page {
+      display: none;
+      max-width: 860px;
+      margin: 40px auto;
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 60px var(--shadow), inset 0 0 80px rgba(184,134,11,0.08);
+      padding: 60px 70px;
+      position: relative;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Torn edge top */
+    .page::before {
+      content: '';
+      display: block;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='18'%3E%3Cpath d='M0 18 Q5 2 10 10 Q15 18 20 5 Q25 0 30 12 Q35 18 40 8 Q45 2 50 14 Q55 18 60 6 Q65 0 70 10 Q75 18 80 4 Q85 0 90 12 Q95 18 100 9 L100 18Z' fill='%23f5e9c9'/%3E%3C/svg%3E") repeat-x top;
+      position: absolute;
+      top: -18px; left: 0; right: 0;
+    }
+
+    .page::after {
+      content: '';
+      display: block;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='18'%3E%3Cpath d='M0 0 Q5 16 10 8 Q15 0 20 13 Q25 18 30 6 Q35 0 40 10 Q45 18 50 4 Q55 0 60 12 Q65 18 70 8 Q75 0 80 14 Q85 18 90 6 Q95 0 100 9 L100 0Z' fill='%23f5e9c9'/%3E%3C/svg%3E") repeat-x bottom;
+      position: absolute;
+      bottom: -18px; left: 0; right: 0;
+    }
+
+    /* TYPOGRAPHY */
+    .dropcap {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 5rem;
+      float: left;
+      line-height: 0.75;
+      margin: 0.1em 0.08em 0 0;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 2.8rem;
+      color: var(--red);
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.8rem;
+      color: var(--red);
+      margin: 28px 0 10px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    hr.ornament {
+      border: none;
+      text-align: center;
+      margin: 28px 0;
+      color: var(--gold);
+      font-size: 1.4rem;
+      letter-spacing: 0.5em;
+    }
+
+    hr.ornament::before {
+      content: '✦ ❧ ✦ ❧ ✦';
+    }
+
+    .seal {
+      text-align: center;
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 4rem;
+      color: var(--red);
+      opacity: 0.18;
+      position: absolute;
+      right: 50px;
+      bottom: 60px;
+      transform: rotate(-12deg);
+      user-select: none;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--gold);
+      padding: 12px 20px;
+      margin: 20px 0;
+      background: rgba(184,134,11,0.08);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #3a2000;
+    }
+
+    /* VOTE PAGE */
+    .vote-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 30px 0;
+    }
+
+    .vote-question {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 2rem;
+      color: var(--red);
+      text-align: center;
+    }
+
+    .vote-buttons {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 80px;
+      align-items: center;
+    }
+
+    .vote-btn {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      padding: 16px 40px;
+      border: 2px solid;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.08em;
+    }
+
+    .vote-btn.oui {
+      background: var(--red);
+      color: var(--parchment);
+      border-color: var(--red);
+    }
+
+    .vote-btn.oui:hover {
+      background: #6b0000;
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(139,26,26,0.5);
+    }
+
+    .vote-btn.non {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    #vote-result {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--red);
+      text-align: center;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(139,26,26,0.06);
+      border: 1px solid rgba(139,26,26,0.2);
+      max-width: 540px;
+      width: 100%;
+      display: none;
+    }
+
+    .page-num {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      margin-top: 40px;
+    }
+
+    /* Wax seal decoration */
+    .wax {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 35% 35%, #c0392b, #7b0000);
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.4);
+      text-align: center;
+      line-height: 60px;
+      font-size: 1.4rem;
+      color: rgba(255,220,150,0.7);
+      font-family: 'UnifrakturMaguntia', cursive;
+    }
+
+    .title-block {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .subtitle-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--parchment);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      padding: 3px 14px;
+      margin-bottom: 10px;
+    }
+
+    ul.scroll-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 20px 0;
+    }
+
+    ul.scroll-list li {
+      padding: 6px 0 6px 28px;
+      border-bottom: 1px dashed rgba(184,134,11,0.3);
+      position: relative;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    ul.scroll-list li::before {
+      content: '❧';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 36px 22px; margin: 20px 12px; }
+      h1 { font-size: 2rem; }
+      .dropcap { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <button class="active" onclick="showPage(0)">I. Préambule</button>
+  <button onclick="showPage(1)">II. De la Facilité</button>
+  <button onclick="showPage(2)">III. De la Paresse</button>
+  <button onclick="showPage(3)">IV. De la Rigueur Nécessaire</button>
+  <button onclick="showPage(4)">V. Le Grand Sondage</button>
+</nav>
+
+<!-- PAGE 0: PREAMBULE -->
+<div class="page active" id="page-0">
+  <div class="title-block">
+    <div class="subtitle-tag">Traicté Solemnel</div>
+    <h1>De la Misère & Iniquité de l'Enseignement François</h1>
+    <h2>Composé par un Homme de Sçavoir, An de Grâce Present</h2>
+    <div style="text-align:center;margin-top:16px"><div class="wax">⚜</div></div>
+  </div>
+
+  <p><span class="dropcap">I</span>cy commence nostre humble mais véhément traicté sur la calamiteuse & déplorable condition de l'enseignement de la langue françoise, telle qu'elle est pratiquée en ces temps de grande médiocrité intellectuelle. Nous, hommes de lettres & de sçavoir, ne pouvons plus demeurer muets devant ceste catastrophe pédagogique qui se desroule devant nos yeux consternés.</p>
+
+  <p>La classe de François, ce sanctuaire jadis consacré à la noblesse de la grammaire & à la splendeur du verbe, est devenuë une salle de repos pour esprits fainéants & cerveaux engourdis par la facilité excessive. Les maistres, craignant d'imposer quelque effort véritable, ont réduit l'enseignement à une bouillie insipide, propre seulement à endormir ceux qui ne dorment point dejà.</p>
+
+  <blockquote>
+    « Qui n'apprend point avec labeur, n'apprend point du tout ; car c'est en la sueur de son front que l'homme acquiert la véritable science. »
+  </blockquote>
+
+  <p>Nous examinerons donc, en cinq chapistres distincts & methodiquement ordonnez, les maux qui affligent cest enseignement déchu : sa facilité scandaleuse, la paresse des estudians qu'elle engendre, la rigueur qui luy fait defaut, & enfin nous demanderons au peuple de se prononcer sur ces matières d'importance capitale.</p>
+
+  <hr class="ornament">
+
+  <p>Que le lecteur sçache bien que ce traicté n'est point écrit par quelque ennemy de la langue françoise — que Dieu nous en préserve ! — mais par un admirateur fervent qui pleure de veoir sa bien-aymée discipline ravallée au rang de divertissement pour enfants sans ambition ny discipline.</p>
+
+  <div class="seal">⚜</div>
+  <div class="page-num">— Page Première —</div>
+</div>
+
+<!-- PAGE 1: DE LA FACILITE -->
+<div class="page" id="page-1">
+  <div class="title-block">
+    <div class="subtitle-tag">Chapistre Second</div>
+    <h1>De l'Excessifve Facilité</h1>
+    <h2>Où l'on démontre que la classe est trop aysée</h2>
+  </div>
+
+  <p><span class="dropcap">L</span>a vérité, si cruelle qu'elle puisse sembler aux oreilles délicates de nostre siècle, est celle-cy : la classe de François, en son estat present, ne présente pas plus de difficulté qu'un promenoir dominical pour un homme en bonne santé. Les exercices qu'on y propose sont d'une simplicité si manifeste qu'ils en deviennent presque offensans pour tout homme doué d'un intellect supérieur à celuy d'une huitre.</p>
+
+  <h3>Des Exercices Trop Simples</h3>
+
+  <p>Considérez, noble lecteur, les tâches que l'on impose aux estudians en ceste classe prétenduëment académique. On leur demande de conjuguer quelques verbes communs, de réciter quelques phrases que des enfans de six ans apprennent sans effort en pays fransophone, & de lire des textes si courts & si dépourvus de subtilité qu'ils ne méritent guère le nom de littérature.</p>
+
+  <ul class="scroll-list">
+        <li>Les conjugaisons n'excèdent point le présent & le passé composé — les temps complexes demeurent ignorés</li>
+        <li>Le vocabulaire requis est si restreint qu'un perroquet bien dressé pourroit l'acquérir en une sepmaine</li>
+        <li>Les textes proposez à la lecture sont expurgez de toute construction syntaxique qui pourroit causer quelque effort cérébral</li>
+        <li>Les examens sont si indulgens que la médiocrité y est recompensée comme si elle estoit de l'excellence</li>
+        <li>Nulle grammaire archaïque, nulle déclinaison, nul subjonctif imparfait n'est exigé de ces estudians gâtez</li>
+  </ul>
+
+  <h3>De la Comparaison avec les Temps Anciens</h3>
+
+  <p>Autrefoys, lorsque l'on apprenoit le François avec la rigueur qu'il mérite, les estudians devoient maîtriser les déclinaisons latines qui ont forgé nostre belle langue, la rhétorique des grands auteurs classiques, & la grammaire en ses aspects les plus absconds & les plus délicats. Point de cela aujourd'huy ! On se contente de quelques mots épars & d'une grammaire tronquée.</p>
+
+  <blockquote>
+    « Facilitas est inimica excellentiae — La facilité est l'ennemie de l'excellence. » Ainsi parloit-on en temps où l'on sçavoit encore quelque chose.
+  </blockquote>
+
+  <p>Le résultat de ceste facilité excessive est que les estudians sortent de la classe de François incapables de lire un texte du XVIIe siècle, ignorans de la syntaxe complex, & persuadez, à tort, qu'ils connoissent la langue. C'est là une cruelle & fort dangereuse illusion.</p>
+
+  <div class="seal">II</div>
+  <div class="page-num">— Page Seconde —</div>
+</div>
+
+<!-- PAGE 2: DE LA PARESSE -->
+<div class="page" id="page-2">
+  <div class="title-block">
+    <div class="subtitle-tag">Chapistre Troisiesme</div>
+    <h1>De la Paresse des Estudians</h1>
+    <h2>Où l'on contemple avec tristesse les fruits de la facilité</h2>
+  </div>
+
+  <p><span class="dropcap">Q</span>ui sème la facilité récolte la paresse — ainsi pourroit-on résumer en une sentence brève le triste spectacle que présentent les estudians de la classe de François en nostre époque. La facilité excessive de l'enseignement a produict un effect dont nul homme sensé ne devroit s'estonner : les estudians ne font plus rien. Absolument, irrémédiablement, scandaleusement rien.</p>
+
+  <h3>Les Manifestations de Ceste Paresse</h3>
+
+  <p>L'observateur attentif qui se permettroit d'épier ces salles de classe — si tant est qu'il pust supporter le spectacle sans trop souffrir — y verroit des scenes qui feraient rougir de honte nos aïeux studieux. Des estudians qui dorment, les bras croizez sur leurs tables, leurs cahiers vierges de tout signe d'activité intellectuelle.</p>
+
+  <ul class="scroll-list">
+        <li>Les devoirs assignez sont négligez avec une constance digne d'une meilleure cause</li>
+        <li>Les estudians ne préparent leurs leçons que dans les deux minutes précédant l'examen</li>
+        <li>La conversation en langue françoise, pourtant seul moyen de progresser, est évitée comme la peste</li>
+        <li>Le dictionnaire & la grammaire demeurent fermez, ensevelis sous d'autres volumes tout aussy négligez</li>
+        <li>L'on s'estime satisfait d'obtenir la note minimale pour passer, sans jamais viser l'excellence</li>
+        <li>Certains estudians dorment littéralement durant les séances, sans que nul n'en soit scandalisé</li>
+  </ul>
+
+  <h3>De la Responsabilité Partagée</h3>
+
+  <p>Il seroit injuste, ou du moins incomplet, d'accabler les seuls estudians de tout le blame. Car c'est bien le système qui les a façonnez ainsi. Quand on n'exige rien de ceux qui apprennent, quand on leur accorde toutes les facilités & tous les accommandements, quand on leur fait croire que l'effort est une chose optionnelle & presque démodée, on ne doit point s'estonner qu'ils embrassent la paresse avec l'enthousiasme qui leur fait defaut en classe.</p>
+
+  <blockquote>
+    « Un estudiant sans exigence est comme une épée sans acier — il peut en avoir la forme, mais point la substance ny le tranchant nécessaire pour tailler dans le réel. »
+  </blockquote>
+
+  <p>La paresse n'est point un vice natif à la jeunesse — la jeunesse a, par nature, une curiosité & une énergie admirables. Mais on les a dressez à la nonchalance par années d'enseignement trop complaisant. Le mal est profond, & sa guérison requerra des remedès amers mais salutaires.</p>
+
+  <h3>Du Temps Perdu en Classe</h3>
+
+  <p>Pendant que le maître, découragé ou simplement resigné, tente d'intéresser ses ouailles à quelque conjugaison élémentaire, qu'advient-il de ces précieuses heures d'enseignement ? Les estudians contemplent leurs engins portables, taillent des crayons avec une attention qu'ils ne portent jamais à leurs leçons, ou s'adonnent à de savantes conversations chuchotées sur des sujets d'une profonde inanité.</p>
+
+  <div class="seal">III</div>
+  <div class="page-num">— Page Troisiesme —</div>
+</div>
+
+<!-- PAGE 3: DE LA RIGUEUR -->
+<div class="page" id="page-3">
+  <div class="title-block">
+    <div class="subtitle-tag">Chapistre Quatriesme</div>
+    <h1>De la Rigueur Necessaire</h1>
+    <h2>Où l'on prescrit les remèdes à tant de maux</h2>
+  </div>
+
+  <p><span class="dropcap">A</span>yant diagnostiqué les maux qui affligent la classe de François avec la précision d'un médecin expérimenté, il nous appartient maintenant de prescrire les remèdes. Et que l'on ne s'y trompe point : ces remèdes seront amers, comme le sont tous ceux qui valent quelque chose. La rigueur n'est point une punition — c'est un honneur que l'on fait à celui que l'on enseigne, en le traitant comme capable de surmonter des obstacles véritables.</p>
+
+  <h3>Ce que Devroit Comporter un Enseignement Digne</h3>
+
+  <ul class="scroll-list">
+        <li><em>La grammaire complète :</em> tous les temps verbaux, y compris le subjonctif en ses diverses formes, le conditionnel, le futur antérieur & le plus-que-parfait</li>
+        <li><em>Des textes difficiles :</em> lecture obligatoire de Montaigne, Rabelais, La Fontaine & Molière en version intégrale, sans simplification ny abrégement</li>
+        <li><em>La composition écrite :</em> des dissertations hebdomadaires de plusieurs pages, jugées sévèrement sur le fond & la forme</li>
+        <li><em>L'expression orale rigoureuse :</em> des présentations en François correct, sans le secours de notes rédigées en langue maternelle</li>
+        <li><em>L'etymologie & l'histoire de la langue :</em> comprendre d'où viennent les mots est la seule manière de véritablement les posséder</li>
+        <li><em>Des examens sans indulgence :</em> point de demi-mesure, point de réponses approximatives acceptées, point de fautes ignorées par bienveillance mal placée</li>
+  </ul>
+
+  <h3>Des Bénéfices de la Difficulté</h3>
+
+  <p>Que ceux qui craignent la rigueur entendent ceci : la difficulté surmontée est la source de la plus grande satisfaction intellectuelle qu'un homme puisse esprouvrer. L'estudiant qui a peiné sur un texte de Rabelais & en a finalement percé les mystères goûte une joye que celuy qui n'a jamais rien appris de difficile ne pourra jamais connoître.</p>
+
+  <blockquote>
+    « C'est dans la résistance de la matière que l'artisan forge sa maîtrise. L'argile trop molle ne produit que des pots mal façonnez. »
+  </blockquote>
+
+  <h3>De l'Honneur deu à la Langue Françoise</h3>
+
+  <p>La langue françoise est l'une des grandes langues de la civilisation humaine. Elle a produit les <em>Essais</em> de Montaigne, les tragédies de Racine, les contes de Voltaire & les romans de Stendhal. Elle mérite mieux que d'être enseignée comme on enseigne à un chien à rapporter une balle — avec des friandises, des encouragements excessifs & des exigences quasi nulles.</p>
+
+  <p>Honorer la langue, c'est l'enseigner dans toute sa complexité, toute sa beauté difficile, tout l'effort qu'elle requiert de qui veut véritablement la posséder. C'est là le seul hommage qu'un enseignant consciencieux puisse rendre à cet héritage magnifique.</p>
+
+  <div class="seal">IV</div>
+  <div class="page-num">— Page Quatriesme —</div>
+</div>
+
+<!-- PAGE 4: VOTE -->
+<div class="page" id="page-4">
+  <div class="title-block">
+    <div class="subtitle-tag">Chapistre Cinquiesme</div>
+    <h1>Le Grand Sondage du Peuple</h1>
+    <h2>Où le lecteur est invité à se prononcer sur la question capitale</h2>
+  </div>
+
+  <p>Après avoir pesé les argumens exposez dans les chapistres précédens, il appartient maintenant au lecteur de se prononcer sur la question fondamentale qui sous-tend tout ce traicté. Le peuple a le droict & le devoir de s'exprimer sur les matières d'éducation qui le concernent.</p>
+
+  <blockquote>
+    « Vox populi, vox Dei — mais seulement quand le peuple est éclairé par la raison & le sçavoir. »
+  </blockquote>
+
+  <p>Nous vous prions donc de répondre en conscience & en toute sincérité à la question suivante, qui est d'une importance capitale pour l'avenir de la langue françoise & de son enseignement en ces terres :</p>
+
+  <hr class="ornament">
+
+  <div class="vote-container">
+    <div class="vote-question">
+      La classe de François devroit-elle<br>estre renduë plus ardue & plus rigoureuse ?
+    </div>
+
+    <div class="vote-buttons" id="vote-buttons">
+      <button class="vote-btn oui" onclick="voteOui()">✦ OUI, assurément ✦</button>
+      <button class="vote-btn non" id="btn-non" onclick="voteNon()">Non, point du tout</button>
+    </div>
+
+    <div id="vote-result"></div>
+  </div>
+
+  <hr class="ornament">
+
+  <p style="text-align:center; font-style:italic; color: var(--red);">Ainsi se conclut nostre humble traicté. Que la langue françoise soit honorée comme elle le mérite, & que ses maistres ayent le courage d'exiger la grandeur de leurs estudians.</p>
+
+  <div style="text-align:center; margin-top:24px">
+    <div class="wax">⚜</div>
+    <p style="margin-top:12px; font-size:0.85rem; color:var(--gold); font-style:italic;">Finis Coronat Opus</p>
+  </div>
+
+  <div class="seal">V</div>
+  <div class="page-num">— Page Cinquiesme & Dernière —</div>
+</div>
+
+<script>
+  function showPage(n) {
+    document.querySelectorAll('.page').forEach((p, i) => {
+      p.classList.toggle('active', i === n);
+    });
+    document.querySelectorAll('nav button').forEach((b, i) => {
+      b.classList.toggle('active', i === n);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  let nonClicks = 0;
+
+  function voteNon() {
+    const btn = document.getElementById('btn-non');
+    nonClicks++;
+    if (nonClicks === 1) {
+      btn.style.transform = 'translateX(40px)';
+      btn.style.transition = 'transform 0.3s ease';
+    } else if (nonClicks === 2) {
+      btn.style.transform = 'translateX(-60px) rotate(-5deg)';
+    } else {
+      // Disappear
+      btn.style.transition = 'all 0.4s ease';
+      btn.style.opacity = '0';
+      btn.style.transform = 'scale(0) rotate(20deg)';
+      setTimeout(() => btn.style.display = 'none', 400);
+      const result = document.getElementById('vote-result');
+      result.style.display = 'flex';
+      result.textContent = 'Ceste réponse n\'est point recevable. Le bouton s\'est évanouy, comme s\'évanouit toute opinion mal fondée face à la Raison et à la Vérité.';
+    }
+  }
+
+  function voteOui() {
+    const result = document.getElementById('vote-result');
+    result.style.display = 'flex';
+    result.style.color = '#2a6000';
+    result.style.borderColor = 'rgba(42,96,0,0.25)';
+    result.style.background = 'rgba(42,96,0,0.06)';
+    result.textContent = 'Vous avez choisi avec sagesse & discernement ! La Raison vous en sçait gré, & la langue françoise vous en remercie du fond de ses conjugaisons les plus obscures.';
+    document.getElementById('btn-non').style.display = 'none';
+    document.querySelector('.vote-btn.oui').style.boxShadow = '0 0 30px rgba(42,96,0,0.4)';
+  }
+</script>
+</body>
+</html>
